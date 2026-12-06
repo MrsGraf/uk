@@ -91,3 +91,34 @@ summary { color: var(--primary); font-weight: 700; cursor: pointer; }
   .paper[hidden] { display: block; }
   .paper { box-shadow: none; border: 0; padding: .4rem 0; break-inside: avoid; }
 }
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: clamp(.8rem, 2.5vw, 1.4rem);
+  margin-block-start: .55rem;
+}
+.author .byline { margin: 0; }
+.author .byline strong { color: var(--primary); }
+.author-portrait {
+  display: block;
+  flex: none;
+  filter: drop-shadow(1px 0 #3e606b) drop-shadow(-1px 0 #3e606b)
+    drop-shadow(0 1px #3e606b) drop-shadow(0 -1px #3e606b)
+    drop-shadow(0 3px 4px #26434d38);
+}
+.author-portrait img {
+  display: block;
+  width: auto;
+  height: clamp(4.8rem, 8vw, 6.5rem);
+  clip-path: var(--portrait-shape);
+}
+.author-portrait.katwala {
+  --portrait-shape: polygon(39% 25%, 42% 16%, 51% 9%, 61% 4%, 72% 2%, 83% 4%, 92% 9%, 96% 17%, 98% 27%, 96% 36%, 94% 46%, 88% 55%, 92% 61%, 99% 69%, 99% 81%, 89% 89%, 73% 93%, 52% 95%, 32% 92%, 13% 86%, 3% 77%, 1% 66%, 2% 57%, 21% 51%, 34% 45%, 40% 40%, 38% 34%);
+}
+.author-portrait.hayes {
+  --portrait-shape: polygon(24% 43%, 24% 32%, 28% 22%, 34% 16%, 42% 11%, 53% 10%, 65% 11%, 73% 16%, 78% 24%, 79% 34%, 78% 45%, 74% 53%, 71% 56%, 81% 61%, 88% 68%, 91% 79%, 89% 87%, 76% 93%, 57% 96%, 38% 94%, 20% 91%, 7% 84%, 4% 76%, 9% 69%, 19% 62%, 32% 56%, 26% 52%);
+}
+.author-portrait.braverman {
+  --portrait-shape: polygon(19% 45%, 21% 34%, 26% 24%, 35% 15%, 45% 10%, 55% 9%, 65% 11%, 75% 17%, 80% 25%, 81% 35%, 80% 46%, 81% 54%, 85% 59%, 93% 65%, 97% 74%, 97% 84%, 89% 91%, 72% 96%, 54% 97%, 35% 95%, 17% 90%, 6% 82%, 4% 73%, 8% 65%, 14% 60%, 16% 53%);
+}
