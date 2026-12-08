@@ -19,8 +19,8 @@ function showCurrentStep() {
 
   if (match) {
     current.querySelector('h2').focus({ preventScroll: true });
-    if (stepNav.getBoundingClientRect().top < 0) {
-      stepNav.scrollIntoView();
+    if (current.getBoundingClientRect().top < stepNav.getBoundingClientRect().bottom) {
+      current.scrollIntoView({ block: 'start' });
     }
   }
 }
