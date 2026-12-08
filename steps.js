@@ -1,5 +1,6 @@
 const steps = Array.from(document.querySelectorAll('.paper[id]'));
-const stepLinks = Array.from(document.querySelectorAll('.step-nav a'));
+const stepNav = document.querySelector('.step-nav');
+const stepLinks = Array.from(stepNav.querySelectorAll('a'));
 
 function showCurrentStep() {
   const match = steps.find(step => '#' + step.id === location.hash);
@@ -18,15 +19,13 @@ function showCurrentStep() {
 
   if (match) {
     current.querySelector('h2').focus({ preventScroll: true });
-    current.scrollIntoView();
+    if (stepNav.getBoundingClientRect().top < 0) {
+      stepNav.scrollIntoView();
+    }
   }
 }
 
 if (steps.length) {
   showCurrentStep();
   window.addEventListener('hashchange', showCurrentStep);
-  for (const button of document.querySelectorAll('[data-print]')) {
-    button.hidden = false;
-    button.addEventListener('click', () => window.print());
-  }
 }
