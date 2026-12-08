@@ -99,7 +99,7 @@ button { font: inherit; }
   font: 700 clamp(1.3rem, 3.4vw, 1.75rem)/1.2 var(--serif);
 }
 .paper h2 .task-number { margin-inline-end: .18em; }
-.paper p { margin: .65rem 0; }
+.paper p { margin-block: .65rem; }
 .paper ol, .paper ul { padding-inline-start: 1.45rem; }
 .paper li + li { margin-block-start: .55rem; }
 .paper ol > li::marker { color: var(--primary); font-weight: 650; }
